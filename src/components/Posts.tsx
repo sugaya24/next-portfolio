@@ -38,7 +38,7 @@ const Posts: React.FC<Props> = ({ posts }) => {
         ))}
       </Box>
       <Center mb={`8`}>
-        <Link href={`/posts/page/1`}>
+        <Link href={`/posts/page/1`} passHref>
           <ButtonGroup>
             <Button
               variant={`ghost`}

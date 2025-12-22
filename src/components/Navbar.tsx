@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import {
   Box,
   Flex,
@@ -26,19 +25,19 @@ type NavItem = {
 const NAV_ITEMS: Array<NavItem> = [
   {
     label: `Home`,
-    href: ``,
+    href: `/`,
   },
   {
     label: `Works`,
-    href: `works`,
+    href: `/works`,
   },
   {
     label: `About`,
-    href: `about`,
+    href: `/about`,
   },
   {
     label: `Posts`,
-    href: `posts/page/1`,
+    href: `/posts/page/1`,
   },
 ];
 
@@ -55,17 +54,17 @@ const DesktopNav = () => {
       spacing={8}
     >
       {NAV_ITEMS.map(({ href, label }: NavItem) => (
-        <Link key={href} href={`/${href}`}>
-          <CuiLink
-            fontSize={`lg`}
-            fontWeight={600}
-            lineHeight={`md`}
-            color={linkColor}
-            _hover={{ textDecoration: `none`, color: linkHoverColor }}
-          >
-            {label}
-          </CuiLink>
-        </Link>
+        <CuiLink
+          key={href}
+          href={`${href}`}
+          fontSize={`lg`}
+          fontWeight={600}
+          lineHeight={`md`}
+          color={linkColor}
+          _hover={{ textDecoration: `none`, color: linkHoverColor }}
+        >
+          {label}
+        </CuiLink>
       ))}
     </Stack>
   );
@@ -107,11 +106,9 @@ const Navbar: React.FC = () => {
                   />
                   <MenuList alignItems={`center`}>
                     {NAV_ITEMS.map(({ href, label }: NavItem) => (
-                      <Link key={href} href={`/${href}`}>
-                        <CuiLink>
-                          <MenuItem>{label}</MenuItem>
-                        </CuiLink>
-                      </Link>
+                      <CuiLink key={href} href={`/${href}`}>
+                        <MenuItem>{label}</MenuItem>
+                      </CuiLink>
                     ))}
                   </MenuList>
                 </Menu>

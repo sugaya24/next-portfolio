@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { Button, ButtonGroup, Link as CuiLink } from '@chakra-ui/react';
 
 type Props = {
@@ -14,13 +13,11 @@ const Pagination: React.VFC<Props> = ({ totalCount, currentPage }) => {
   return (
     <ButtonGroup>
       {range(1, Math.ceil(totalCount / PER_PAGE)).map((num, index) => (
-        <Link key={index} href={`/posts/page/${num}`}>
-          <CuiLink>
-            <Button variant={`outline`} isActive={num === +currentPage}>
-              {num}
-            </Button>
-          </CuiLink>
-        </Link>
+        <CuiLink key={index} href={`/posts/page/${num}`}>
+          <Button variant={`outline`} isActive={num === +currentPage}>
+            {num}
+          </Button>
+        </CuiLink>
       ))}
     </ButtonGroup>
   );

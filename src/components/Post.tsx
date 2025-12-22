@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { IBlogPostFields } from '../../@types/generated/contentful';
 import { Entry } from 'contentful';
-import { Heading, Box, Link as CuiLink, Tag, HStack } from '@chakra-ui/react';
+import { Box, Link as CuiLink, Tag, HStack } from '@chakra-ui/react';
 import '../styles/Home.module.css';
 import moment from 'moment';
 
@@ -33,11 +32,9 @@ const Post: React.FC<Props> = ({ post }) => {
 
   return (
     <Box w={`full`} rounded={`lg`} padding={`2`}>
-      <Link href={`/posts/${slug}`}>
-        <Heading as={`h2`} size={`lg`} mb={`2`}>
-          <CuiLink>{title}</CuiLink>
-        </Heading>
-      </Link>
+      <CuiLink href={`/posts/${slug}`} fontSize="xl" fontWeight="bold" mb={2}>
+        {title}
+      </CuiLink>
       <HStack mb={2}>
         {tagsName.map((tag) => (
           <Tag key={tag} borderRadius={`full`} alignItems={`center`}>
